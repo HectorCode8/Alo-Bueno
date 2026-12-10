@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-theme="morning">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alo Bueno — Donde todo sabe mejor | Teocuitatlán de Corona, Jal.</title>
+  <meta
+    name="description"
+    content="Alo Bueno en Teocuitatlán de Corona, Jalisco: Donde todo sabe mejor. Desayunos tradicionales (9:00 AM – 2:00 PM), Viernes y Domingo de Pozole, y Noche de Antojos con alitas, boneless, hamburguesas y taquitos de adobada (7:00 PM – 11:00 PM). Servicio a domicilio."
+  />
+  <meta name="theme-color" content="#FAF5EC" id="meta-theme-color" />
+  <link rel="icon" type="image/jpeg" href="img/logo-original.jpg" />
+
+  <!-- Tipografía editorial + moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navegación principal -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Alo Bueno Inicio">
+        <span class="brand-logo-wrap">
+          <img src="img/logo-original.jpg" alt="Logo Alo Bueno" class="brand-logo" />
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Alo Bueno</span>
+          <span class="brand-sub">Donde todo sabe mejor</span>
+        </span>
+      </a>
+
+      <!-- Selector interactivo Sol y Brasa -->
+      <div class="mode-switch" role="group" aria-label="Cambiar ambiente Día o Noche">
+        <span class="mode-switch-thumb" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="mode-btn is-active"
+          data-set-theme="morning"
+          aria-pressed="true"
+        >
+          <svg class="mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span>Mañana</span>
+        </button>
+        <button
+          type="button"
+          class="mode-btn"
+          data-set-theme="night"
+          aria-pressed="false"
+        >
+          <svg class="mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+          </svg>
+          <span>Noche</span>
+        </button>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#menu">Menú</a>
+        <a href="#galeria">Galería</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://wa.me/523314610692?text=Hola%20Alo%20Bueno%2C%20me%20gustar%C3%ADa%20hacer%20un%20pedido."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.34 11.92-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.92 9.88Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+          </svg>
+          <span>Pedir</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#menu" class="mobile-link">Menú</a>
+        <a href="#galeria" class="mobile-link">Galería</a>
+        <a href="#ubicacion" class="mobile-link">Ubicación</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SOL Y BRASA -->
+    <section class="hero" id="inicio">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge" id="hero-badge">
+            <span class="badge-emoji" id="hero-badge-icon" aria-hidden="true">☀</span>
+            <span id="hero-badge-text">Desayunos Tradicionales · 9:00 AM – 2:00 PM</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            Donde todo sabe <em>mejor</em> cada mañana.
+          </h1>
+
+          <p class="hero-subtitle" id="hero-subtitle">
+            Desayuna en el Centro de Teocuitatlán con chilaquiles, sopes y tacos torteados, hot cakes, waffles, sándwiches, jugos naturales al momento y cafecito recién hecho.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary btn-lg">
+              <span id="hero-menu-cta">Ver Menú de Mañana</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/523314610692?text=Hola%20Alo%20Bueno%2C%20quisiera%20hacer%20un%20pedido."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-lg"
+            >
+              Pedir a Domicilio
+            </a>
+          </div>
+
+          <div class="hero-proof">
+            <div class="proof-item">
+              <span class="proof-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0"></path>
+                  <path d="M11 18h4M3 10h6l3 4h5l2 4M9 10V7h4"></path>
+                </svg>
+              </span>
+              <div class="proof-text">
+                <strong class="proof-value">Domicilio</strong>
+                <span class="proof-label">WhatsApp · <a href="tel:+523314610692" class="proof-link">33 1461 0692</a></span>
+              </div>
+            </div>
+            <div class="proof-divider" aria-hidden="true"></div>
+            <div class="proof-item">
+              <span class="proof-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                  <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                </svg>
+              </span>
+              <div class="proof-text">
+                <strong class="proof-value">WiFi Gratis</strong>
+                <span class="proof-label">Y juegos de cartas</span>
+              </div>
+            </div>
+            <div class="proof-divider" aria-hidden="true"></div>
+            <div class="proof-item">
+              <span class="proof-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div class="proof-text">
+                <strong class="proof-value">Hidalgo #24</strong>
+                <span class="proof-label">Centro, Teocuitatlán</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img
+              src="img/hero-manana.jpg"
+              alt="Desayuno tradicional mexicano en Alo Bueno con enchiladas verdes, tacos dorados y café"
+              class="hero-img hero-img-morning"
+              loading="eager"
+            />
+            <img
+              src="img/hero-noche.jpg"
+              alt="Noche de Antojos en Alo Bueno con alitas, boneless, hamburguesas y papas"
+              class="hero-img hero-img-night"
+              loading="eager"
+            />
+            <div class="hero-frame-scrim" aria-hidden="true"></div>
+
+            <!-- Tarjeta flotante del platillo estrella -->
+            <div class="hero-floating-card">
+              <span class="floating-kicker" id="floating-kicker">Desayunos · 9:00 AM – 2:00 PM</span>
+              <strong class="floating-title" id="floating-title">Chilaquiles, Sopes, Waffles &amp; Jugos Naturales</strong>
+              <span class="floating-note" id="floating-note">Preparados al momento · Servicio en local y a domicilio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENÚ INTERACTIVO (JUSTO DEBAJO DE LA PORTADA) -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-head menu-head">
+          <h2 class="section-title">Nuestro <em>Menú</em></h2>
+        </div>
+
+        <!-- Pestañas de categoría filtradas por turno (Mañana / Noche) -->
+        <div class="menu-tabs" role="tablist" aria-label="Categorías del menú">
+          <button type="button" class="menu-tab is-active" role="tab" aria-selected="true" data-category="desayunos" data-shift="morning">
+            Desayunos
+          </button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-category="bebidasManana" data-shift="morning">
+            Jugos y Café
+          </button>
+
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-category="alitas" data-shift="night">
+            Alitas y Boneless
+          </button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-category="noche" data-shift="night">
+            Burgers, Hot Dogs, Papas y Dedos
+          </button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-category="bebidasNoche" data-shift="night">
+            Bebidas
+          </button>
+        </div>
+
+        <!-- Constructor interactivo de Desayunos (Chilaquiles, Enchiladas, Tacos y Sopes) -->
+        <div class="wings-builder" id="breakfast-builder" hidden>
+          <div class="builder-steps">
+            <div class="builder-group">
+              <span class="builder-step-label">1. Elige tu platillo</span>
+              <div class="builder-options">
+                <button type="button" class="choice-pill is-selected" data-bf-dish="Chilaquiles">Chilaquiles</button>
+                <button type="button" class="choice-pill" data-bf-dish="Enchiladas">Enchiladas</button>
+                <button type="button" class="choice-pill" data-bf-dish="Tacos Torteados">Tacos Torteados</button>
+                <button type="button" class="choice-pill" data-bf-dish="Sopes">Sopes</button>
+                <button type="button" class="choice-pill" data-bf-dish="Hot Cakes">Hot Cakes</button>
+                <button type="button" class="choice-pill" data-bf-dish="Waffles">Waffles</button>
+                <button type="button" class="choice-pill" data-bf-dish="Sándwiches">Sándwiches</button>
+              </div>
+            </div>
+
+            <!-- Solo Chilaquiles / Enchiladas: Salsa -->
+            <div class="builder-group" id="bf-sauce-group">
+              <span class="builder-step-label">2. Salsa</span>
+              <div class="builder-options">
+                <button type="button" class="choice-pill is-selected" data-bf-sauce="Verdes">Verdes</button>
+                <button type="button" class="choice-pill" data-bf-sauce="Rojos" id="bf-sauce-red">Rojos</button>
+                <button type="button" class="choice-pill" data-bf-sauce="Divorciados" id="bf-sauce-split">Divorciados</button>
+              </div>
+            </div>
+
+            <!-- Solo Tacos Torteados / Sopes: Guisado y Cantidad -->
+            <div class="builder-group" id="bf-guisado-group" hidden>
+              <span class="builder-step-label">2. Elige tu guisado</span>
+              <div class="builder-options">
+                <button type="button" class="choice-pill is-selected" data-bf-guisado="Cerdo en salsa roja">Cerdo en salsa roja</button>
+                <button type="button" class="choice-pill" data-bf-guisado="Res en salsa verde">Res en salsa verde</button>
+                <button type="button" class="choice-pill" data-bf-guisado="Frijoles">Frijoles</button>
+                <button type="button" class="choice-pill" data-bf-guisado="Adobada">Adobada</button>
+              </div>
+            </div>
+
+            <div class="builder-group builder-extras-row" id="bf-qty-group" hidden>
+              <div>
+                <span class="builder-step-label" id="bf-qty-label">Cantidad de piezas</span>
+                <span class="builder-sub-note">Elige cuántas piezas quieres</span>
+              </div>
+              <div class="qty-stepper" aria-label="Cantidad de piezas">
+                <button type="button" class="qty-btn" id="bf-qty-minus" aria-label="Quitar pieza">−</button>
+                <span class="qty-value" id="bf-qty-count">3</span>
+                <button type="button" class="qty-btn" id="bf-qty-plus" aria-label="Agregar pieza">+</button>
+              </div>
+            </div>
+
+            <!-- Solo Sándwiches: Tipo -->
+            <div class="builder-group" id="bf-sandwich-group" hidden>
+              <span class="builder-step-label">2. Elige tu sándwich</span>
+              <div class="builder-options">
+                <button type="button" class="choice-pill is-selected" data-bf-sandwich="Sándwich de Jamón">De Jamón</button>
+                <button type="button" class="choice-pill" data-bf-sandwich="Club Sándwich">Club Sándwich</button>
+                <button type="button" class="choice-pill" data-bf-sandwich="Sándwich de Pollo">De Pollo</button>
+              </div>
+            </div>
+
+            <!-- Solo Chilaquiles / Enchiladas: Proteína o Relleno -->
+            <div class="builder-group" id="bf-protein-group">
+              <span class="builder-step-label" id="bf-protein-label">3. Proteína</span>
+              <div class="builder-options" id="bf-protein-options">
+                <button type="button" class="choice-pill is-selected" data-bf-protein="Sencillos" data-for-dish="Chilaquiles">Sencillos</button>
+                <button type="button" class="choice-pill" data-bf-protein="Con pollo" data-for-dish="Chilaquiles">Con pollo</button>
+                <button type="button" class="choice-pill" data-bf-protein="Con huevo estrellado" data-for-dish="Chilaquiles">Huevo estrellado</button>
+                <button type="button" class="choice-pill" data-bf-protein="Con huevo revuelto" data-for-dish="Chilaquiles">Huevo revuelto</button>
+                <button type="button" class="choice-pill" data-bf-protein="Con carne" data-for-dish="Chilaquiles">Con carne</button>
+
+                <button type="button" class="choice-pill" data-bf-protein="De queso" data-for-dish="Enchiladas" hidden>De queso</button>
+                <button type="button" class="choice-pill" data-bf-protein="De pollo" data-for-dish="Enchiladas" hidden>De pollo</button>
+                <button type="button" class="choice-pill" data-bf-protein="De carne" data-for-dish="Enchiladas" hidden>De carne</button>
+              </div>
+            </div>
+
+            <!-- Queso y acompañamientos -->
+            <div class="builder-group">
+              <span class="builder-step-label" id="bf-toppings-label">4. Queso y acompañamientos <span class="label-hint">(toca para agregar o quitar)</span></span>
+              <div class="builder-options" id="bf-cheese-options">
+                <button type="button" class="choice-pill is-selected" data-bf-cheese="con">Con queso</button>
+                <button type="button" class="choice-pill" data-bf-cheese="sin">Sin queso</button>
+              </div>
+              <div class="builder-options" id="bf-toppings">
+                <button type="button" class="toggle-chip is-selected" data-bf-topping="Crema">✓ Crema</button>
+                <button type="button" class="toggle-chip is-selected" data-bf-topping="Cebolla">✓ Cebolla</button>
+                <button type="button" class="toggle-chip is-selected" data-bf-topping="Frijoles refritos">✓ Frijoles refritos</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Aguacate">Aguacate</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Cilantro">Cilantro</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Limón" hidden>Limón</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Salsa" hidden>Salsa</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Mantequilla" hidden>Mantequilla</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Miel de maple" hidden>Miel de maple</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Lechera" hidden>Lechera</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Cajeta" hidden>Cajeta</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Nutella" hidden>Nutella</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Mermelada" hidden>Mermelada</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Fresa" hidden>Fresa</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Plátano" hidden>Plátano</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Jitomate" hidden>Jitomate</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Lechuga" hidden>Lechuga</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Mayonesa" hidden>Mayonesa</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Mostaza" hidden>Mostaza</button>
+                <button type="button" class="toggle-chip" data-bf-topping="Jalapeños" hidden>Jalapeños</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="builder-summary">
+            <span class="summary-kicker">Tu selección</span>
+            <h3 class="summary-title" id="bf-summary-title">Chilaquiles Verdes</h3>
+            <p class="summary-craving" id="bf-summary-desc"></p>
+
+            <dl class="summary-rows">
+              <div class="summary-row" id="bf-row-sauce">
+                <dt id="bf-row-sauce-label">Salsa</dt>
+                <dd id="bf-val-sauce">Verdes</dd>
+              </div>
+              <div class="summary-row" id="bf-row-protein">
+                <dt id="bf-row-protein-label">Proteína</dt>
+                <dd id="bf-val-protein">Sencillos</dd>
+              </div>
+              <div class="summary-row" id="bf-row-cheese">
+                <dt>Queso</dt>
+                <dd id="bf-val-cheese">Con queso</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Lleva</dt>
+                <dd id="bf-val-toppings">Crema, Cebolla, Frijoles refritos</dd>
+              </div>
+            </dl>
+
+            <div class="summary-total-box" id="bf-total-box" hidden>
+              <span class="summary-total-label">Total</span>
+              <span class="summary-price" id="bf-summary-price"></span>
+            </div>
+
+            <button type="button" class="btn btn-primary builder-add-btn" id="bf-add-btn">
+              + Agregar al pedido
+            </button>
+          </aside>
+        </div>
+
+        <!-- Constructor interactivo de Alitas y Boneless -->
+        <div class="wings-builder" id="wings-builder" hidden>
+          <div class="builder-steps">
+            <div class="builder-group">
+              <span class="builder-step-label">1. Elige tu orden</span>
+              <div class="builder-options" id="builder-type">
+                <button type="button" class="choice-pill is-selected" data-wing-type="Alitas">Alitas</button>
+                <button type="button" class="choice-pill" data-wing-type="Boneless">Boneless</button>
+              </div>
+            </div>
+
+            <div class="builder-group">
+              <span class="builder-step-label">2. Número de piezas</span>
+              <div class="builder-options" id="builder-pieces">
+                <button type="button" class="choice-pill" data-wing-pieces="6">6 pzas</button>
+                <button type="button" class="choice-pill is-selected" data-wing-pieces="10">10 pzas</button>
+                <button type="button" class="choice-pill" data-wing-pieces="15">15 pzas</button>
+                <button type="button" class="choice-pill" data-wing-pieces="20">20 pzas</button>
+                <button type="button" class="choice-pill" data-wing-pieces="30">30 pzas</button>
+                <button type="button" class="choice-pill" data-wing-pieces="40">40 pzas</button>
+              </div>
+            </div>
+
+            <div class="builder-group">
+              <div class="builder-step-head">
+                <span class="builder-step-label">3. Elige tu salsa</span>
+                <div class="split-toggle" role="group" aria-label="Modo de salsas">
+                  <button type="button" class="split-btn is-selected" data-sauce-mode="single">1 sabor</button>
+                  <button type="button" class="split-btn" data-sauce-mode="half">Mitad y mitad</button>
+                </div>
+              </div>
+              <div class="builder-options builder-sauces" id="builder-sauces">
+                <button type="button" class="sauce-chip" data-wing-sauce="BBQ">BBQ</button>
+                <button type="button" class="sauce-chip" data-wing-sauce="Búfalo">Búfalo</button>
+                <button type="button" class="sauce-chip is-selected" data-wing-sauce="Mango Habanero">Mango Habanero</button>
+                <button type="button" class="sauce-chip" data-wing-sauce="Tamarindo Habanero">Tamarindo Habanero</button>
+                <button type="button" class="sauce-chip" data-wing-sauce="Machas">Machas</button>
+              </div>
+              <p class="builder-hint" id="builder-hint" hidden></p>
+            </div>
+
+            <div class="builder-group builder-extras-row">
+              <div>
+                <span class="builder-step-label">4. Aderezo extra</span>
+                <span class="builder-sub-note">Cada orden incluye 1 aderezo · Extra <strong>$10 c/u</strong></span>
+              </div>
+              <div class="qty-stepper" aria-label="Cantidad de aderezos extra">
+                <button type="button" class="qty-btn" id="dip-minus" aria-label="Quitar aderezo extra" disabled>−</button>
+                <span class="qty-value" id="dip-count">0</span>
+                <button type="button" class="qty-btn" id="dip-plus" aria-label="Agregar aderezo extra">+</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="builder-summary">
+            <span class="summary-kicker">Tu selección</span>
+            <h3 class="summary-title" id="summary-title">10 pzas de Alitas</h3>
+            <p class="summary-craving" id="wings-summary-desc"></p>
+
+            <dl class="summary-rows" id="wings-summary-rows">
+              <div class="summary-row">
+                <dt id="summary-flavor-label">Salsa</dt>
+                <dd id="summary-flavor" class="summary-flavor-list">
+                  <span class="summary-flavor-pill">Mango Habanero</span>
+                </dd>
+              </div>
+              <div class="summary-row">
+                <dt>Incluye</dt>
+                <dd>1 aderezo y bastones</dd>
+              </div>
+              <div class="summary-row" id="summary-extra-row" hidden>
+                <dt>Extra</dt>
+                <dd id="summary-extra-val">+1 aderezo (+$10)</dd>
+              </div>
+            </dl>
+
+            <div class="summary-total-box">
+              <span class="summary-total-label">Total</span>
+              <span class="summary-price" id="summary-price">$150</span>
+            </div>
+
+            <button type="button" class="btn btn-primary builder-add-btn" id="builder-add-btn">
+              + Agregar al pedido
+            </button>
+          </aside>
+        </div>
+
+        <!-- Constructor interactivo de Burgers, Hot Dogs y Papas -->
+        <div class="wings-builder" id="burgers-builder" hidden>
+          <div class="builder-steps">
+            <div class="builder-group">
+              <span class="builder-step-label">1. Elige tu antojo</span>
+              <div class="builder-options">
+                <button type="button" class="choice-pill is-selected" data-burger-product="Hamburguesa">
+                  Hamburguesa <span class="pill-price">· desde $90</span>
+                </button>
+                <button type="button" class="choice-pill" data-burger-product="Hot Dog">
+                  Hot Dog <span class="pill-price">· desde $80</span>
+                </button>
+                <button type="button" class="choice-pill" data-burger-product="Papas Fritas">
+                  Papas Fritas <span class="pill-price">· $60 (200 g)</span>
+                </button>
+                <button type="button" class="choice-pill" data-burger-product="Dedos de Queso">
+                  Dedos de Queso
+                </button>
+              </div>
+            </div>
+
+            <!-- Solo Dedos de Queso: Cantidad de piezas -->
+            <div class="builder-group builder-extras-row" id="burger-sticks-qty-group" hidden>
+              <div>
+                <span class="builder-step-label">2. Cantidad de piezas</span>
+                <span class="builder-sub-note">Elige cuántos dedos de queso quieres</span>
+              </div>
+              <div class="qty-stepper" aria-label="Cantidad de dedos de queso">
+                <button type="button" class="qty-btn" id="sticks-qty-minus" aria-label="Quitar dedo de queso">−</button>
+                <span class="qty-value" id="sticks-qty-count">6</span>
+                <button type="button" class="qty-btn" id="sticks-qty-plus" aria-label="Agregar dedo de queso">+</button>
+              </div>
+            </div>
+
+            <!-- Solo Hamburguesa: tipo (Res o Boneless) -->
+            <div class="builder-group" id="burger-meat-group">
+              <span class="builder-step-label">2. Tipo de hamburguesa</span>
+              <div class="builder-options">
+                <button type="button" class="choice-pill is-selected" data-burger-meat="Res">De Res</button>
+                <button type="button" class="choice-pill" data-burger-meat="Boneless">De Boneless</button>
+              </div>
+              <div class="builder-options burger-boneless-sauces" id="burger-boneless-sauces" hidden>
+                <button type="button" class="sauce-chip" data-burger-sauce="BBQ">BBQ</button>
+                <button type="button" class="sauce-chip" data-burger-sauce="Búfalo">Búfalo</button>
+                <button type="button" class="sauce-chip is-selected" data-burger-sauce="Mango Habanero">Mango Habanero</button>
+                <button type="button" class="sauce-chip" data-burger-sauce="Tamarindo Habanero">Tamarindo Habanero</button>
+                <button type="button" class="sauce-chip" data-burger-sauce="Machas">Machas</button>
+              </div>
+            </div>
+
+            <!-- Papas (combo para Burger/Hot Dog o tipo para Orden de Papas) -->
+            <div class="builder-group" id="burger-fries-group">
+              <span class="builder-step-label" id="burger-fries-label">3. ¿Con papas?</span>
+              <div class="builder-options" id="burger-fries-options">
+                <button type="button" class="choice-pill is-selected" data-burger-fries="sin">
+                  Sin papas <span class="pill-price">· $90</span>
+                </button>
+                <button type="button" class="choice-pill" data-burger-fries="francesa">
+                  Con papas a la francesa <span class="pill-price">· $150</span>
+                </button>
+                <button type="button" class="choice-pill" data-burger-fries="gajo">
+                  Con papas gajo <span class="pill-price">· $150</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Queso e ingredientes (para Hamburguesa y Hot Dog) -->
+            <div class="builder-group" id="burger-cheese-group">
+              <span class="builder-step-label">4. Queso y verduras <span class="label-hint">(toca para agregar o quitar)</span></span>
+              <div class="builder-options">
+                <button type="button" class="choice-pill is-selected" data-burger-cheese="con">Con queso</button>
+                <button type="button" class="choice-pill" data-burger-cheese="sin">Sin queso</button>
+              </div>
+              <div class="builder-options" id="burger-veggies">
+                <button type="button" class="toggle-chip is-selected" data-burger-veggie="Jitomate">✓ Jitomate</button>
+                <button type="button" class="toggle-chip is-selected" data-burger-veggie="Cebolla">✓ Cebolla</button>
+                <button type="button" class="toggle-chip is-selected" data-burger-veggie="Lechuga">✓ Lechuga</button>
+                <button type="button" class="toggle-chip" data-burger-veggie="Jalapeños">Jalapeños</button>
+              </div>
+            </div>
+
+            <!-- Condimentos -->
+            <div class="builder-group" id="burger-condiments-group">
+              <span class="builder-step-label" id="burger-condiments-label">5. Condimentos</span>
+              <div class="builder-options" id="burger-condiments">
+                <button type="button" class="toggle-chip is-selected" data-burger-condiment="Catsup">✓ Catsup</button>
+                <button type="button" class="toggle-chip is-selected" data-burger-condiment="Mostaza">✓ Mostaza</button>
+                <button type="button" class="toggle-chip is-selected" data-burger-condiment="Mayonesa">✓ Mayonesa</button>
+                <button type="button" class="toggle-chip" data-burger-condiment="Aderezo ranch" hidden>Aderezo ranch</button>
+                <button type="button" class="toggle-chip" data-burger-condiment="Salsa BBQ" hidden>Salsa BBQ</button>
+                <button type="button" class="toggle-chip" data-burger-condiment="Salsa Búfalo" hidden>Salsa Búfalo</button>
+              </div>
+            </div>
+
+            <!-- Aderezo extra -->
+            <div class="builder-group builder-extras-row">
+              <div>
+                <span class="builder-step-label">Aderezo ranch extra</span>
+                <span class="builder-sub-note">Agrega aderezo extra por <strong>$10 c/u</strong></span>
+              </div>
+              <div class="qty-stepper" aria-label="Cantidad de aderezos extra">
+                <button type="button" class="qty-btn" id="burger-dip-minus" aria-label="Quitar aderezo extra" disabled>−</button>
+                <span class="qty-value" id="burger-dip-count">0</span>
+                <button type="button" class="qty-btn" id="burger-dip-plus" aria-label="Agregar aderezo extra">+</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="builder-summary">
+            <span class="summary-kicker">Tu selección</span>
+            <h3 class="summary-title" id="burger-summary-title">Hamburguesa de Res</h3>
+            <p class="summary-craving" id="burger-summary-desc"></p>
+
+            <dl class="summary-rows" id="burger-summary-rows">
+              <div class="summary-row" id="burger-row-fries">
+                <dt>Papas</dt>
+                <dd id="burger-val-fries">Sin papas</dd>
+              </div>
+              <div class="summary-row" id="burger-row-cheese">
+                <dt>Queso</dt>
+                <dd id="burger-val-cheese">Con queso</dd>
+              </div>
+              <div class="summary-row" id="burger-row-veggies">
+                <dt>Verdura</dt>
+                <dd id="burger-val-veggies">Con verdura</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Condimentos</dt>
+                <dd id="burger-val-condiments">Catsup, Mostaza, Mayonesa</dd>
+              </div>
+              <div class="summary-row" id="burger-row-extra" hidden>
+                <dt>Extra</dt>
+                <dd id="burger-val-extra">+1 aderezo (+$10)</dd>
+              </div>
+            </dl>
+
+            <div class="summary-total-box">
+              <span class="summary-total-label">Total</span>
+              <span class="summary-price" id="burger-summary-price">$90</span>
+            </div>
+
+            <button type="button" class="btn btn-primary builder-add-btn" id="burger-add-btn">
+              + Agregar al pedido
+            </button>
+          </aside>
+        </div>
+
+        <!-- Grid dinámico de platillos -->
+        <div class="menu-grid" id="menu-grid"></div>
+      </div>
+    </section>
+
+    <!-- BANNER ESPECIAL: VIERNES Y DOMINGO DE POZOLE -->
+    <section class="pozole-banner" id="pozole">
+      <div class="container">
+        <div class="pozole-card">
+          <div class="pozole-copy">
+            <span class="pozole-eyebrow">🍲 Especial de la Casa · Viernes y Domingo</span>
+            <h2>Viernes y Domingo de <em>Pozole</em></h2>
+            <p>
+              Tradición jalisciense bien servida con col fresca, cebolla, rábanos y limón. Elige tu corte favorito para disfrutar en el local o pedir a domicilio.
+            </p>
+            <div class="pozole-choices" id="pozole-choices" role="group" aria-label="Opciones de carne para el pozole">
+              <button type="button" class="choice-pill is-selected" data-pozole-cut="Maciza (pura)">Maciza (pura)</button>
+              <button type="button" class="choice-pill" data-pozole-cut="Pata">Pata</button>
+              <button type="button" class="choice-pill" data-pozole-cut="Cuero">Cuero</button>
+              <button type="button" class="choice-pill" data-pozole-cut="Espinazo">Espinazo</button>
+              <button type="button" class="choice-pill" data-pozole-cut="Surtido">Surtido</button>
+            </div>
+          </div>
+          <div class="pozole-cta">
+            <button type="button" class="btn btn-primary btn-lg" id="pozole-add-btn">
+              + Agregar Pozole al pedido
+            </button>
+            <span class="pozole-note">Pedidos y domicilio al 33 1461 0692</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA VISUAL (LISTA PARA FOTOS REALES DEL CLIENTE) -->
+    <section class="section gallery-section" id="galeria">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Galería Alo Bueno</span>
+          <h2 class="section-title">De la cocina directo a <em>tu mesa</em></h2>
+          <p class="section-desc">
+            Un vistazo al sabor y ambiente que te esperan en Calle Hidalgo #24, con WiFi gratis y juegos de cartas en mesa.
+          </p>
+        </div>
+
+        <div class="gallery-bento">
+          <figure class="gallery-item gallery-item-wide">
+            <img src="img/hero-manana.jpg" alt="Desayunos tradicionales en Teocuitatlán" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">Mañanas · 9 AM – 2 PM</span>
+              <strong>Desayunos caseros, sopes, waffles y jugos</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-item-wide">
+            <img src="img/hero-noche.jpg" alt="Alitas, boneless y hamburguesas de noche" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">¡Noche de Antojos! · 7 PM – 11 PM</span>
+              <strong>Alitas, boneless, burgers y hot dogs</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-item-third">
+            <img src="img/galeria-desayunos.jpg" alt="Sopes torteados, waffles con fruta y jugos naturales al momento" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">Desayunos</span>
+              <strong>Sopes, waffles y jugos naturales</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-item-third">
+            <img src="img/galeria-noche.jpg" alt="Hot dog con tocino, hamburguesa, papas gajo, francesas y horchata" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">¡Noche de Antojos!</span>
+              <strong>Hot dogs, burgers, papas y aguas frescas</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-item-third">
+            <img src="img/galeria-pozole.jpg" alt="Pozole tradicional de viernes y domingo con agua fresca de granada" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">Viernes y Domingo</span>
+              <strong>Pozole tradicional y aguas frescas</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEÑAS -->
+    <section class="section reviews-section" id="resenas">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Por qué regresan a <em>Alo Bueno</em></h2>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <!-- UBICACIÓN Y HORARIOS -->
+    <section class="section location-section" id="ubicacion">
+      <div class="container location-grid">
+        <div class="location-info">
+          <span class="section-eyebrow">Visítanos o Pide a Domicilio</span>
+          <h2 class="section-title">Te esperamos en el <em>Centro</em></h2>
+          <p class="section-desc">
+            Ven a disfrutar en nuestro local con WiFi gratis y juegos de cartas, o pídelo directo hasta tu puerta en Teocuitatlán de Corona.
+          </p>
+
+          <div class="info-cards">
+            <div class="info-card">
+              <span class="info-label">Dirección</span>
+              <strong>Calle Hidalgo #24, Col. Centro</strong>
+              <span>C.P. 49250 · Teocuitatlán de Corona, Jal.</span>
+            </div>
+            <div class="info-card">
+              <span class="info-label">Servicio a Domicilio y Pedidos</span>
+              <strong><a href="tel:+523314610692">+52 33 1461 0692</a></strong>
+              <span>Llamada directa o mensaje por WhatsApp</span>
+            </div>
+          </div>
+
+          <div class="hours-box">
+            <h3>Horarios de Servicio</h3>
+            <ul class="hours-list">
+              <li>
+                <span>Viernes a Miércoles</span>
+                <span class="hours-shifts">
+                  <em class="shift-chip">☀ 9:00 AM – 2:00 PM</em>
+                  <em class="shift-chip">🔥 7:00 PM – 11:00 PM</em>
+                </span>
+              </li>
+              <li class="is-closed-day">
+                <span>Jueves</span>
+                <span class="closed-chip">Cerrado · Día de descanso</span>
+              </li>
+              <li>
+                <span>Especial de Pozole</span>
+                <span class="hours-shifts">
+                  <em class="shift-chip">🍲 Viernes y Domingos</em>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="location-cta">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Alo-Bueno+Calle+Hidalgo+24+Teocuitatlan+de+Corona+Jalisco"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Abrir en Google Maps
+            </a>
+            <a
+              href="https://wa.me/523314610692?text=Hola%20Alo%20Bueno%2C%20quiero%20hacer%20un%20pedido."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              WhatsApp 33 1461 0692
+            </a>
+            <a
+              href="https://www.facebook.com/p/Alo-Bueno-61561492718338/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              Facebook Oficial
+            </a>
+          </div>
+        </div>
+
+        <div class="location-map-wrap">
+          <iframe
+            title="Ubicación de Alo Bueno en Calle Hidalgo #24, Teocuitatlán de Corona, Jalisco"
+            src="https://www.google.com/maps?q=Calle+Hidalgo+24,+Centro,+Teocuitatl%C3%A1n+de+Corona,+Jalisco&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#inicio" class="brand">
+          <span class="brand-logo-wrap brand-logo-lg">
+            <img src="img/logo-original.jpg" alt="Logo Alo Bueno" class="brand-logo" />
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">Alo Bueno</span>
+            <span class="brand-sub">Donde todo sabe mejor · Teocuitatlán de Corona</span>
+          </span>
+        </a>
+        <p class="footer-note">
+          Calle Hidalgo #24, Col. Centro, 49250 Teocuitatlán de Corona, Jalisco · Domicilio y pedidos: 33 1461 0692.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#menu">Menú</a>
+        <a href="#pozole">Pozole</a>
+        <a href="#galeria">Galería</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="https://www.facebook.com/p/Alo-Bueno-61561492718338/" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> Alo Bueno · Teocuitatlán de Corona, Jal.</span>
+        <button type="button" class="footer-mode-link" id="footer-mode-toggle">
+          Cambiar a Modo Noche 🔥
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BARRA FLOTANTE DE PEDIDO POR WHATSAPP -->
+  <div class="order-bar" id="order-bar" hidden>
+    <div class="order-bar-info">
+      <span class="order-count" id="order-count">0</span>
+      <div>
+        <strong>Tu pedido listo para WhatsApp</strong>
+        <span id="order-summary-preview">Selecciona tus platillos favoritos</span>
+      </div>
+    </div>
+    <div class="order-bar-actions">
+      <button type="button" class="btn-clear" id="clear-order-btn" aria-label="Vaciar pedido">Limpiar</button>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="send-whatsapp-order">
+        Enviar por WhatsApp →
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
