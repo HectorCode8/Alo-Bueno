@@ -1207,6 +1207,10 @@ html.theme-animating .hero-floating-card {
   padding: 0.35rem 0.2rem;
 }
 
+.summary-total-box[hidden] {
+  display: none;
+}
+
 .summary-total-label {
   font-size: 0.95rem;
   font-weight: 700;
