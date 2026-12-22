@@ -7,13 +7,28 @@
   'use strict';
 
   const WHATSAPP_NUMBER = '523314610692';
+  const MAX_QTY_PER_ITEM = 25;
+  const MAX_ORDER_LINES = 30;
+
+  // Helpers DOM seguros (evitan innerHTML para prevenir XSS)
+  function createEl(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function setLabelWithSpan(target, primaryText, spanClass, spanText) {
+    const span = createEl('span', spanClass, spanText);
+    target.replaceChildren(document.createTextNode(`${primaryText} `), span);
+  }
 
   const SHIFT_COPY = {
     morning: {
       themeColor: '#FAF5EC',
       badgeIcon: '☀',
       badgeText: 'Desayunos Tradicionales · 9:00 AM – 2:00 PM',
-      titleHtml: 'Donde todo sabe <em>mejor</em> cada mañana.',
+      titleParts: ['Donde todo sabe ', 'mejor', ' cada mañana.'],
       subtitle:
         'Desayuna en el Centro de Teocuitatlán con chilaquiles, sopes y tacos torteados, hot cakes, waffles, sándwiches, jugos naturales al momento y cafecito recién hecho.',
       menuCta: 'Ver Menú de Mañana',
@@ -27,7 +42,7 @@
       themeColor: '#120F0D',
       badgeIcon: '🔥',
       badgeText: '¡Noche de Antojos! · 7:00 PM – 11:00 PM',
-      titleHtml: 'Alitas, boneless, burgers y Hotdogs <em>al momento</em>.',
+      titleParts: ['Alitas, boneless, burgers y Hotdogs ', 'al momento', '.'],
       subtitle:
         'Cuando cae la tarde disfruta nuestras alitas en 5 salsas de la casa, boneless crujientes, hamburguesas de res o boneless y hot dogs preparados al momento. Con WiFi gratis y juego de cartas en mesa.',
       menuCta: 'Ver Menú de Noche',
@@ -427,26 +442,28 @@
   function renderReviews(theme) {
     if (!reviewsGrid) return;
     const list = REVIEWS_BY_SHIFT[theme] || REVIEWS_BY_SHIFT.morning;
-    reviewsGrid.innerHTML = list
-      .map(
-        (rev) => `
-        <article class="review-card">
-          <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-          <p class="review-quote">${rev.quote}</p>
-          <div class="review-author">
-            <strong>${rev.author}</strong>
-            <span>${rev.meta}</span>
-          </div>
-        </article>
-      `
-      )
-      .join('');
+    const cards = list.map((rev) => {
+      const article = createEl('article', 'review-card');
+      const stars = createEl('div', 'review-stars', '★★★★★');
+      stars.setAttribute('aria-label', '5 de 5 estrellas');
+      const quote = createEl('p', 'review-quote', rev.quote);
+      const authorBox = createEl('div', 'review-author');
+      authorBox.append(createEl('strong', '', rev.author), createEl('span', '', rev.meta));
+      article.append(stars, quote, authorBox);
+      return article;
+    });
+    reviewsGrid.replaceChildren(...cards);
   }
 
   function applyThemeCopy(copy) {
     heroBadgeIcon.textContent = copy.badgeIcon;
     heroBadgeText.textContent = copy.badgeText;
-    heroTitle.innerHTML = copy.titleHtml;
+    const [prefix, emphasis, suffix] = copy.titleParts;
+    heroTitle.replaceChildren(
+      document.createTextNode(prefix),
+      createEl('em', '', emphasis),
+      document.createTextNode(suffix)
+    );
     heroSubtitle.textContent = copy.subtitle;
     heroMenuCta.textContent = copy.menuCta;
     floatingKicker.textContent = copy.floatingKicker;
@@ -528,7 +545,7 @@
 
       const pillPrice = calcWingsPrice(wingsState.type, pcs);
       if (pillPrice != null) {
-        btn.innerHTML = `${pcs} pzas <span class="pill-price">· $${pillPrice}</span>`;
+        setLabelWithSpan(btn, `${pcs} pzas`, 'pill-price', `· $${pillPrice}`);
       } else {
         btn.textContent = `${pcs} pzas`;
       }
@@ -545,7 +562,7 @@
       btn.classList.toggle('is-selected', isSelected);
 
       if (isSelected && wingsState.sauceMode === 'half') {
-        btn.innerHTML = `${sauceName} <span class="sauce-order-badge">${idx === 0 ? '1ª' : '2ª'}</span>`;
+        setLabelWithSpan(btn, sauceName, 'sauce-order-badge', idx === 0 ? '1ª' : '2ª');
       } else {
         btn.textContent = sauceName;
       }
@@ -579,25 +596,25 @@
 
     if (wingsState.sauceMode === 'single') {
       summaryFlavorLabel.textContent = 'Salsa';
-      summaryFlavor.innerHTML = `<span class="summary-flavor-pill">${wingsState.sauces[0]}</span>`;
+      summaryFlavor.replaceChildren(createEl('span', 'summary-flavor-pill', wingsState.sauces[0]));
       builderHint.hidden = true;
       builderAddBtn.disabled = false;
     } else if (wingsState.sauces.length === 2) {
       summaryFlavorLabel.textContent = 'Salsas';
       const pcsNum = Number(wingsState.pieces);
       const halfTag = pcsNum % 2 === 0 ? `${pcsNum / 2} pzas` : 'Mitad';
-      summaryFlavor.innerHTML = `
-        <span class="summary-flavor-pill">${halfTag} · ${wingsState.sauces[0]}</span>
-        <span class="summary-flavor-pill">${halfTag} · ${wingsState.sauces[1]}</span>
-      `;
+      summaryFlavor.replaceChildren(
+        createEl('span', 'summary-flavor-pill', `${halfTag} · ${wingsState.sauces[0]}`),
+        createEl('span', 'summary-flavor-pill', `${halfTag} · ${wingsState.sauces[1]}`)
+      );
       builderHint.hidden = true;
       builderAddBtn.disabled = false;
     } else {
       summaryFlavorLabel.textContent = 'Salsas';
-      summaryFlavor.innerHTML = `
-        <span class="summary-flavor-pill">${wingsState.sauces[0]}</span>
-        <span class="summary-flavor-pill is-muted">Elige 2ª salsa</span>
-      `;
+      summaryFlavor.replaceChildren(
+        createEl('span', 'summary-flavor-pill', wingsState.sauces[0]),
+        createEl('span', 'summary-flavor-pill is-muted', 'Elige 2ª salsa')
+      );
       builderHint.textContent = 'Selecciona una segunda salsa para completar tu mitad y mitad.';
       builderHint.hidden = false;
       builderAddBtn.disabled = true;
@@ -672,19 +689,19 @@
       btn.classList.toggle('is-selected', val === burgerState.fries);
 
       if (val === 'sin') {
-        if (isBurger) btn.innerHTML = `Sin papas <span class="pill-price">· $${BURGER_PRICE_SOLO}</span>`;
-        else if (isHotDog) btn.innerHTML = `Sin papas <span class="pill-price">· $${HOTDOG_PRICE_SOLO}</span>`;
+        if (isBurger) setLabelWithSpan(btn, 'Sin papas', 'pill-price', `· $${BURGER_PRICE_SOLO}`);
+        else if (isHotDog) setLabelWithSpan(btn, 'Sin papas', 'pill-price', `· $${HOTDOG_PRICE_SOLO}`);
         else btn.textContent = 'Solo dedos de queso';
       } else if (val === 'francesa') {
-        if (isBurger) btn.innerHTML = `Con papas a la francesa <span class="pill-price">· $${BURGER_PRICE_COMBO}</span>`;
-        else if (isFries) btn.innerHTML = `A la francesa <span class="pill-price">· $${FRIES_SOLO_PRICE}</span>`;
-        else if (isHotDog) btn.innerHTML = `Con papas a la francesa <span class="pill-price">· $${HOTDOG_PRICE_COMBO}</span>`;
-        else btn.innerHTML = `Con papas a la francesa <span class="pill-price">· +$${FRIES_SOLO_PRICE}</span>`;
+        if (isBurger) setLabelWithSpan(btn, 'Con papas a la francesa', 'pill-price', `· $${BURGER_PRICE_COMBO}`);
+        else if (isFries) setLabelWithSpan(btn, 'A la francesa', 'pill-price', `· $${FRIES_SOLO_PRICE}`);
+        else if (isHotDog) setLabelWithSpan(btn, 'Con papas a la francesa', 'pill-price', `· $${HOTDOG_PRICE_COMBO}`);
+        else setLabelWithSpan(btn, 'Con papas a la francesa', 'pill-price', `· +$${FRIES_SOLO_PRICE}`);
       } else if (val === 'gajo') {
-        if (isBurger) btn.innerHTML = `Con papas gajo <span class="pill-price">· $${BURGER_PRICE_COMBO}</span>`;
-        else if (isFries) btn.innerHTML = `Papas gajo <span class="pill-price">· $${FRIES_SOLO_PRICE}</span>`;
-        else if (isHotDog) btn.innerHTML = `Con papas gajo <span class="pill-price">· $${HOTDOG_PRICE_COMBO}</span>`;
-        else btn.innerHTML = `Con papas gajo <span class="pill-price">· +$${FRIES_SOLO_PRICE}</span>`;
+        if (isBurger) setLabelWithSpan(btn, 'Con papas gajo', 'pill-price', `· $${BURGER_PRICE_COMBO}`);
+        else if (isFries) setLabelWithSpan(btn, 'Papas gajo', 'pill-price', `· $${FRIES_SOLO_PRICE}`);
+        else if (isHotDog) setLabelWithSpan(btn, 'Con papas gajo', 'pill-price', `· $${HOTDOG_PRICE_COMBO}`);
+        else setLabelWithSpan(btn, 'Con papas gajo', 'pill-price', `· +$${FRIES_SOLO_PRICE}`);
       }
     });
 
@@ -896,13 +913,13 @@
     bfRowCheese.hidden = hideCheese;
 
     if (isSweet) {
-      bfToppingsLabel.innerHTML = '3. Acompañamientos y toppings <span class="label-hint">(toca para agregar o quitar)</span>';
+      setLabelWithSpan(bfToppingsLabel, '3. Acompañamientos y toppings', 'label-hint', '(toca para agregar o quitar)');
     } else if (isSandwich) {
-      bfToppingsLabel.innerHTML = '3. Queso e ingredientes <span class="label-hint">(toca para agregar o quitar)</span>';
+      setLabelWithSpan(bfToppingsLabel, '3. Queso e ingredientes', 'label-hint', '(toca para agregar o quitar)');
     } else if (isTacos) {
-      bfToppingsLabel.innerHTML = '4. Complementos <span class="label-hint">(toca para agregar o quitar)</span>';
+      setLabelWithSpan(bfToppingsLabel, '4. Complementos', 'label-hint', '(toca para agregar o quitar)');
     } else {
-      bfToppingsLabel.innerHTML = '4. Queso y acompañamientos <span class="label-hint">(toca para agregar o quitar)</span>';
+      setLabelWithSpan(bfToppingsLabel, '4. Queso y acompañamientos', 'label-hint', '(toca para agregar o quitar)');
     }
 
     bfCheeseBtns.forEach((btn) => {
@@ -1034,83 +1051,84 @@
 
   function renderMenuItems() {
     const items = MENU_DATA[activeCategory] || [];
-    menuGrid.innerHTML = '';
+    const cards = [];
 
     items.forEach((item) => {
-      const card = document.createElement('article');
-      card.className = 'dish-card';
-
-      const { label: orderItemName, price, chosenSize, chosenFlavor } = getDishOrderMeta(item);
+      const card = createEl('article', 'dish-card');
+      const { price, chosenSize, chosenFlavor } = getDishOrderMeta(item);
       if (chosenSize) selectedDishSize.set(item.id, chosenSize);
       if (chosenFlavor) selectedDishFlavor.set(item.id, chosenFlavor);
 
-      const sizesHtml =
-        Array.isArray(item.sizes) && item.sizes.length > 0
-          ? `
-            <div class="dish-sizes" data-size-group="${item.id}">
-              ${item.sizes
-                .map(
-                  (sz, idx) =>
-                    `<button type="button" class="dish-size-btn${chosenSize && sz.label === chosenSize.label ? ' is-selected' : ''}" data-dish-id="${item.id}" data-size-idx="${idx}">${sz.label} · $${sz.price}</button>`
-                )
-                .join('')}
-            </div>
-          `
-          : '';
+      const top = createEl('div', 'dish-top');
+      const topLeft = createEl('div');
+      topLeft.append(createEl('span', 'dish-badge', item.badge), createEl('h3', 'dish-title', item.name));
 
-      const flavorsHtml =
-        Array.isArray(item.flavors) && item.flavors.length > 0
-          ? `
-            <div class="dish-flavors" data-flavor-group="${item.id}">
-              ${item.flavors
-                .map(
-                  (fl) =>
-                    `<button type="button" class="dish-flavor-btn${fl === chosenFlavor ? ' is-selected' : ''}" data-dish-id="${item.id}" data-flavor="${fl}">${fl}</button>`
-                )
-                .join('')}
-            </div>
-          `
-          : '';
-
-      const topRightHtml =
+      const topRight =
         price != null
-          ? `<span class="dish-price-tag" data-price-display="${item.id}">$${price}</span>`
-          : `<span class="dish-tag">${item.tag}</span>`;
+          ? createEl('span', 'dish-price-tag', `$${price}`)
+          : createEl('span', 'dish-tag', item.tag || '');
+      if (price != null) topRight.dataset.priceDisplay = item.id;
+      top.append(topLeft, topRight);
+      card.appendChild(top);
 
-      const addBtnText = price != null ? `+ Agregar · $${price}` : '+ Agregar al pedido';
+      card.appendChild(createEl('p', 'dish-desc', item.desc));
 
-      card.innerHTML = `
-        <div class="dish-top">
-          <div>
-            <span class="dish-badge">${item.badge}</span>
-            <h3 class="dish-title">${item.name}</h3>
-          </div>
-          ${topRightHtml}
-        </div>
-        <p class="dish-desc">${item.desc}</p>
-        ${sizesHtml}
-        ${flavorsHtml}
-        <div class="dish-footer">
-          <span class="dish-shift">${item.shift}</span>
-          <button type="button" class="add-dish-btn" data-add-item="${orderItemName}" data-add-price="${price ?? ''}" data-add-dish-id="${item.id}">
-            ${addBtnText}
-          </button>
-        </div>
-      `;
+      if (Array.isArray(item.sizes) && item.sizes.length > 0) {
+        const sizesWrap = createEl('div', 'dish-sizes');
+        sizesWrap.dataset.sizeGroup = item.id;
+        item.sizes.forEach((sz, idx) => {
+          const isSelected = chosenSize && sz.label === chosenSize.label;
+          const btn = createEl('button', `dish-size-btn${isSelected ? ' is-selected' : ''}`, `${sz.label} · $${sz.price}`);
+          btn.type = 'button';
+          btn.dataset.dishId = item.id;
+          btn.dataset.sizeIdx = String(idx);
+          sizesWrap.appendChild(btn);
+        });
+        card.appendChild(sizesWrap);
+      }
 
-      menuGrid.appendChild(card);
+      if (Array.isArray(item.flavors) && item.flavors.length > 0) {
+        const flavorsWrap = createEl('div', 'dish-flavors');
+        flavorsWrap.dataset.flavorGroup = item.id;
+        item.flavors.forEach((fl) => {
+          const btn = createEl('button', `dish-flavor-btn${fl === chosenFlavor ? ' is-selected' : ''}`, fl);
+          btn.type = 'button';
+          btn.dataset.dishId = item.id;
+          btn.dataset.flavor = fl;
+          flavorsWrap.appendChild(btn);
+        });
+        card.appendChild(flavorsWrap);
+      }
+
+      const footer = createEl('div', 'dish-footer');
+      footer.appendChild(createEl('span', 'dish-shift', item.shift));
+
+      const addBtn = createEl('button', 'add-dish-btn', price != null ? `+ Agregar · $${price}` : '+ Agregar al pedido');
+      addBtn.type = 'button';
+      addBtn.dataset.addDishId = item.id;
+      footer.appendChild(addBtn);
+      card.appendChild(footer);
+
+      cards.push(card);
     });
+
+    menuGrid.replaceChildren(...cards);
   }
 
   // ------------------------------------------------------------------------
-  // 4. Armador rápido de pedido para WhatsApp
+  // 4. Armador rápido de pedido para WhatsApp (con límites anti-abuso)
   // ------------------------------------------------------------------------
   function addToOrder(label, unitPrice = null) {
-    const existing = orderItems.get(label);
+    const cleanLabel = String(label || '').trim().slice(0, 180);
+    if (!cleanLabel) return;
+    const safePrice =
+      typeof unitPrice === 'number' && Number.isFinite(unitPrice) && unitPrice >= 0 ? unitPrice : null;
+
+    const existing = orderItems.get(cleanLabel);
     if (existing) {
-      existing.qty += 1;
-    } else {
-      orderItems.set(label, { label, qty: 1, unitPrice });
+      existing.qty = Math.min(existing.qty + 1, MAX_QTY_PER_ITEM);
+    } else if (orderItems.size < MAX_ORDER_LINES) {
+      orderItems.set(cleanLabel, { label: cleanLabel, qty: 1, unitPrice: safePrice });
     }
     updateOrderBar();
   }
@@ -1540,11 +1558,9 @@
   });
 
   function syncCardOrderControls(card, item) {
-    const { label, price } = getDishOrderMeta(item);
+    const { price } = getDishOrderMeta(item);
     const addBtn = card.querySelector('[data-add-dish-id]');
     if (addBtn) {
-      addBtn.dataset.addItem = label;
-      addBtn.dataset.addPrice = price != null ? String(price) : '';
       addBtn.textContent = price != null ? `+ Agregar · $${price}` : '+ Agregar al pedido';
     }
     const priceDisplay = card.querySelector('[data-price-display]');
@@ -1577,6 +1593,9 @@
     if (flavorBtn) {
       const dishId = flavorBtn.dataset.dishId;
       const flavor = flavorBtn.dataset.flavor;
+      const item = (MENU_DATA[activeCategory] || []).find((i) => i.id === dishId);
+      if (!item || !Array.isArray(item.flavors) || !item.flavors.includes(flavor)) return;
+
       selectedDishFlavor.set(dishId, flavor);
 
       const group = flavorBtn.closest('[data-flavor-group]');
@@ -1587,18 +1606,20 @@
       }
 
       const card = flavorBtn.closest('.dish-card');
-      const item = (MENU_DATA[activeCategory] || []).find((i) => i.id === dishId);
-      if (card && item) syncCardOrderControls(card, item);
+      if (card) syncCardOrderControls(card, item);
       return;
     }
 
-    const btn = event.target.closest('[data-add-item]');
+    const btn = event.target.closest('[data-add-dish-id]');
     if (!btn) return;
-    const itemLabel = btn.dataset.addItem;
-    const parsedPrice = btn.dataset.addPrice ? Number(btn.dataset.addPrice) : null;
-    addToOrder(itemLabel, Number.isFinite(parsedPrice) ? parsedPrice : null);
+    const item = (MENU_DATA[activeCategory] || []).find((i) => i.id === btn.dataset.addDishId);
+    if (!item) return;
 
-    const originalText = btn.textContent;
+    // Precio y etiqueta tomados siempre del catálogo interno (no del DOM)
+    const { label, price } = getDishOrderMeta(item);
+    addToOrder(label, price);
+
+    const originalText = price != null ? `+ Agregar · $${price}` : '+ Agregar al pedido';
     btn.textContent = '✓ Agregado';
     setTimeout(() => {
       btn.textContent = originalText;
